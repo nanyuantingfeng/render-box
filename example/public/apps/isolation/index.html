@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div class="conflict-card">
+    <div class="sub-header">
+      <div class="sub-title-wrap">
+        <span class="conflict-badge">同名 .conflict-card · 沙盒内已覆写为玫红主题</span>
+        <h3 class="sub-title">工单运营微应用（ShadowDOM 完整隔离）</h3>
+      </div>
+      <div class="header-right">
+        <span id="env-badge" class="env-pill">window.APP_ENV = ?</span>
+        <svg class="sparkline" width="96" height="28" viewBox="0 0 96 28" aria-label="SVG gradient demo">
+          <defs>
+            <linearGradient id="iso-spark-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e11d48" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#e11d48" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <path d="M2 22 L18 16 L34 19 L50 9 L68 12 L84 4 L94 7 L94 26 L2 26 Z" fill="url(#iso-spark-grad)" />
+          <path d="M2 22 L18 16 L34 19 L50 9 L68 12 L84 4 L94 7" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-tile">
+        <span class="kpi-label">沙盒 window.__COUNT__</span>
+        <strong id="sub-counter" class="kpi-val">1</strong>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-label">Enter 键盘计数（严格单次）</span>
+        <strong id="kbd-count" class="kpi-val">Enter: 0 次</strong>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-label">当前子路由</span>
+        <strong id="route-display" class="kpi-val mono">/apps/isolation/index.html</strong>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button id="btn-mutate-global" class="conflict-btn">篡改 window.APP_ENV &amp; 计数 +1</button>
+      <button id="btn-push-route" class="conflict-btn outline">推入子路由 /detail?id=42</button>
+      <button id="btn-reset-route" class="conflict-btn outline">重置路由</button>
+      <button id="btn-emit-host" class="conflict-btn outline">向宿主发送 Ping</button>
+    </div>
+
+    <div class="table-section">
+      <div class="table-toolbar">
+        <span class="table-title">同名 .conflict-table（输入任务名敲 Enter 即时追加一行）</span>
+        <div class="kbd-wrap">
+          <input id="kbd-input" type="text" placeholder="输入工单标题后敲 Enter..." />
+        </div>
+      </div>
+      <table class="conflict-table">
+        <thead>
+          <tr><th>工单号</th><th>任务名称</th><th>状态</th><th>来源</th></tr>
+        </thead>
+        <tbody id="order-tbody">
+          <tr><td>#ORD-2041</td><td>商品库存同步校验</td><td><span class="row-pill">处理中</span></td><td>ShadowDOM</td></tr>
+          <tr><td>#ORD-2042</td><td>支付回调签名检查</td><td><span class="row-pill ok">已完成</span></td><td>ShadowDOM</td></tr>
+          <tr><td>#ORD-2043</td><td>结算对账单导出</td><td><span class="row-pill">排队中</span></td><td>ShadowDOM</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bus-banner">
+      <span class="bus-label">EventBus 收件箱</span>
+      <span id="host-msg" class="bus-msg">等待宿主广播（点击底部 EventBus「发送」按钮测试）...</span>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

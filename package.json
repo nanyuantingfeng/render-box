@@ -1,0 +1,68 @@
+{
+  "name": "render-box",
+  "version": "0.0.1",
+  "description": "Lightweight micro-frontend and low-code rendering sandbox using iframe JS isolation and Shadow DOM",
+  "keywords": [
+    "micro-frontend",
+    "sandbox",
+    "iframe",
+    "shadow-dom",
+    "web-components",
+    "low-code",
+    "isolation",
+    "render-box"
+  ],
+  "homepage": "https://github.com/nanyuantingfeng/render-box#readme",
+  "bugs": {
+    "url": "https://github.com/nanyuantingfeng/render-box/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nanyuantingfeng/render-box.git"
+  },
+  "license": "MIT",
+  "author": "nanyuantingfeng <nanyuantingfeng@aliyun.com>",
+  "main": "./cjs/index.js",
+  "module": "./esm/index.js",
+  "types": "./esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./cjs/index.js"
+    }
+  },
+  "files": [
+    "cjs",
+    "esm"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs');['esm','cjs','dist'].forEach(d=>fs.rmSync(d,{recursive:true,force:true}))\"",
+    "build:esm": "tsc -p tsconfig.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "start:example": "vite --config ./vite.config.mts",
+    "test": "vitest run --config ./vitest.config.mts",
+    "test:watch": "vitest --config ./vitest.config.mts --project unit",
+    "test:unit": "vitest run --config ./vitest.config.mts --project unit",
+    "test:e2e": "vitest run --config ./vitest.config.mts --project e2e",
+    "test:all": "npm run typecheck && npm test",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "prepublishOnly": "npm run build",
+    "beta": "npm publish --tag beta",
+    "pub": "npm publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {}
+}

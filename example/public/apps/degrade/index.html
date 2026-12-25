@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .app-nav {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .app-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+    .app-icon {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: #fef3c7; color: #b45309;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px;
+    }
+    .nav-tabs { display: flex; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 7px; }
+    .nav-tab {
+      border: none; background: transparent; color: #475569;
+      padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .nav-tab.active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+    .loc-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .app-main { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-name { font-size: 11px; color: #64748b; font-weight: 600; }
+    .kpi-value { font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-delta { font-size: 11px; font-weight: 600; color: #059669; margin-top: 2px; }
+    .kpi-delta.warn { color: #d97706; }
+
+    .split-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); gap: 12px; }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-size: 12.5px; font-weight: 700; }
+    .filter-row { display: flex; gap: 6px; align-items: center; }
+    .search-input {
+      padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 11.5px; width: 136px; outline: none;
+    }
+    .search-input:focus { border-color: #f59e0b; }
+    .filter-pill {
+      border: 1px solid #e2e8f0; background: #f8fafc; color: #475569;
+      border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer; font-weight: 600;
+    }
+    .filter-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+    .svc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .svc-table th, .svc-table td { padding: 8px 11px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+    .svc-table th { font-size: 11px; color: #64748b; background: #fafafa; font-weight: 600; }
+    .svc-table tbody tr:last-child td { border-bottom: none; }
+    .svc-table tbody tr:hover { background: #f8fafc; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    }
+    .badge.ok { background: #ecfdf5; color: #047857; }
+    .badge.warn { background: #fffbeb; color: #b45309; }
+    .cpu-bar { width: 64px; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .cpu-bar i { display: block; height: 100%; background: #2563eb; border-radius: 999px; }
+    .cpu-bar.high i { background: #f59e0b; }
+    .mini-act {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      border-radius: 5px; padding: 3px 8px; font-size: 11px; cursor: pointer;
+    }
+    .mini-act:hover { border-color: #2563eb; color: #2563eb; }
+
+    .form-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+    .field input[type="text"], .field select {
+      width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;
+    }
+    .range-row { display: flex; align-items: center; gap: 8px; }
+    .range-row input { flex: 1; }
+    .range-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; min-width: 28px; }
+    .submit-btn {
+      background: #d97706; color: #ffffff; border: none; border-radius: 7px;
+      padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .submit-btn:hover { background: #b45309; }
+    .toast-bar {
+      font-size: 11.5px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0;
+      padding: 6px 10px; border-radius: 6px; display: none;
+    }
+    .toast-bar.visible { display: block; }
+  </style>
+</head>
+<body>
+  <header class="app-nav">
+    <div class="app-brand">
+      <span class="app-icon">IF</span>
+      <span>微服务治理工作台（Degrade 可见 iframe）</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-route="/apps/degrade/index.html">服务概览</button>
+      <button class="nav-tab" data-route="/apps/degrade/topology">节点拓扑</button>
+      <button class="nav-tab" data-route="/apps/degrade/releases">灰度发布</button>
+    </div>
+    <span id="deg-info" class="loc-pill"></span>
+  </header>
+
+  <main class="app-main">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-name">实时请求吞吐 (QPS)</div>
+          <div class="kpi-value">12,480</div>
+          <div class="kpi-delta">+8.4% 较昨日</div>
+        </div>
+        <svg width="64" height="30" viewBox="0 0 64 30"><polyline fill="none" stroke="#10b981" stroke-width="2" points="2,24 14,18 26,20 38,11 50,13 62,5"/></svg>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-name">P99 响应延迟</div>
+          <div class="kpi-value">24.6 ms</div>
+          <div class="kpi-delta">SLA 99.95%</div>
+        </div>
+        <svg width="64" height="30" viewBox="0 0 64 30"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="2,14 14,16 26,12 38,15 50,10 62,11"/></svg>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-name">在线微服务实例</div>
+          <div id="kpi-online" class="kpi-value">19 / 19</div>
+          <div id="kpi-warn-delta" class="kpi-delta warn">1 个高负载告警</div>
+        </div>
+        <svg width="64" height="30" viewBox="0 0 64 30"><polyline fill="none" stroke="#f59e0b" stroke-width="2" points="2,20 14,15 26,17 38,12 50,8 62,14"/></svg>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">运行服务列表</span>
+          <div class="filter-row">
+            <input id="svc-search" class="search-input" type="text" placeholder="按服务名筛选..." />
+            <button class="filter-pill active" data-filter="all">全部</button>
+            <button class="filter-pill" data-filter="ok">运行中</button>
+            <button class="filter-pill" data-filter="warn">告警</button>
+          </div>
+        </div>
+        <table class="svc-table">
+          <thead>
+            <tr><th>服务名称</th><th>副本</th><th>CPU 水位</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody id="svc-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">快速新增 &amp; 灰度下发</span>
+        </div>
+        <form id="deploy-form" class="form-body">
+          <div class="field">
+            <label>微服务名称</label>
+            <input id="f-name" type="text" value="order-dispatch-v2" required />
+          </div>
+          <div class="field">
+            <label>部署副本数 (Replicas)</label>
+            <div class="range-row">
+              <input id="f-replicas" type="range" min="1" max="12" value="4" />
+              <span id="f-replicas-val" class="range-val">4</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>发布策略</label>
+            <select id="f-strategy">
+              <option value="金丝雀灰度 (10%)">金丝雀灰度 (10%)</option>
+              <option value="滚动更新 (Rolling)">滚动更新 (Rolling)</option>
+              <option value="蓝绿切换 (Blue/Green)">蓝绿切换 (Blue/Green)</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">下发新服务并通知宿主</button>
+          <div id="deg-toast" class="toast-bar"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const services = [
+      { name: 'api-gateway-core', replicas: 6, cpu: 42, status: 'ok' },
+      { name: 'auth-token-center', replicas: 4, cpu: 31, status: 'ok' },
+      { name: 'risk-engine-stream', replicas: 5, cpu: 86, status: 'warn' },
+      { name: 'billing-ledger-svc', replicas: 4, cpu: 54, status: 'ok' },
+    ];
+    let statusFilter = 'all';
+    let keyword = '';
+
+    const degInfo = document.getElementById('deg-info');
+    const tbody = document.getElementById('svc-tbody');
+    const toast = document.getElementById('deg-toast');
+    const kpiOnline = document.getElementById('kpi-online');
+
+    function updateLocBadge() {
+      degInfo.textContent = 'origin=' + location.origin + ' | path=' + location.pathname;
+    }
+    updateLocBadge();
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('visible');
+    }
+
+    function renderTable() {
+      const list = services.filter((s) => {
+        if (statusFilter !== 'all' && s.status !== statusFilter) return false;
+        if (keyword && !s.name.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+      const totalPods = services.reduce((sum, s) => sum + s.replicas, 0);
+      const warnCount = services.filter((s) => s.status === 'warn').length;
+      kpiOnline.textContent = totalPods + ' / ' + totalPods;
+      const warnDeltaEl = document.getElementById('kpi-warn-delta');
+      if (warnDeltaEl) {
+        warnDeltaEl.textContent = warnCount > 0 ? warnCount + ' 个高负载告警' : '全部节点健康 ✓';
+        warnDeltaEl.className = 'kpi-delta' + (warnCount > 0 ? ' warn' : '');
+      }
+
+      tbody.innerHTML = list.map((s) =>
+        '<tr>' +
+          '<td><code>' + s.name + '</code></td>' +
+          '<td>' + s.replicas + ' pods</td>' +
+          '<td><span class="cpu-bar ' + (s.cpu >= 80 ? 'high' : '') + '"><i style="width:' + s.cpu + '%"></i></span>' + s.cpu + '%</td>' +
+          '<td><span class="badge ' + s.status + '">' + (s.status === 'ok' ? '● 运行中' : '▲ 高负载') + '</span></td>' +
+          '<td><button class="mini-act" data-restart="' + s.name + '">' + (s.status === 'warn' ? '降载重启' : '重启') + '</button></td>' +
+        '</tr>'
+      ).join('');
+    }
+    renderTable();
+
+    tbody.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-restart]');
+      if (!btn) return;
+      const name = btn.getAttribute('data-restart');
+      const target = services.find((s) => s.name === name);
+      if (target) {
+        target.cpu = Math.max(22, Math.round(target.cpu * 0.55));
+        target.status = 'ok';
+        renderTable();
+        showToast('✓ 已平滑重启 ' + name + '（CPU 降至 ' + target.cpu + '%）');
+      }
+    });
+
+    document.getElementById('svc-search').addEventListener('input', (e) => {
+      keyword = e.target.value.trim().toLowerCase();
+      renderTable();
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        statusFilter = btn.getAttribute('data-filter');
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll('.nav-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const nextRoute = tab.getAttribute('data-route');
+        history.pushState({ tab: tab.textContent }, '', nextRoute);
+        updateLocBadge();
+        showToast('已切换路由至 ' + nextRoute);
+      });
+    });
+
+    const replicasInput = document.getElementById('f-replicas');
+    const replicasVal = document.getElementById('f-replicas-val');
+    replicasInput.addEventListener('input', () => {
+      replicasVal.textContent = replicasInput.value;
+    });
+
+    document.getElementById('deploy-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const replicas = Number(replicasInput.value);
+      const strategy = document.getElementById('f-strategy').value;
+      if (!name) return;
+      services.unshift({ name, replicas, cpu: 28, status: 'ok' });
+      renderTable();
+      showToast('✓ 已下发 ' + name + ' (' + replicas + ' pods · ' + strategy + ')');
+      window.$provide?.bus?.$emit('sub:ping', { from: 'degrade-iframe', action: 'deploy', service: name, replicas });
+    });
+
+    window.$provide?.bus?.$on('host:broadcast', (payload) => {
+      showToast('收到宿主广播: ' + payload.text);
+    });
+  </script>
+</body>
+</html>

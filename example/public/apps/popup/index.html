@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      --ant-primary: #2563eb;
+      --ant-surface: #ffffff;
+      --ant-surface-2: #f8fafc;
+      --ant-border: #e2e8f0;
+      --ant-text: #0f172a;
+      --ant-muted: #64748b;
+      --ant-hover: #eff6ff;
+      --ant-badge-bg: #f1f5f9;
+      --ant-badge-ink: #334155;
+      --ant-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ant-text);
+      background: var(--ant-surface);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    :root .ant-select-dropdown,
+    :root .ant-dropdown-menu {
+      background-color: var(--ant-surface);
+      color: var(--ant-text);
+      border: 1px solid var(--ant-border);
+      border-radius: 9px;
+      box-shadow: var(--ant-shadow);
+      padding: 6px;
+      min-width: 218px;
+      z-index: 1050;
+    }
+    :root .ant-popover-card {
+      background-color: var(--ant-surface);
+      color: var(--ant-text);
+      border: 1px solid var(--ant-border);
+      border-radius: 10px;
+      box-shadow: var(--ant-shadow);
+      padding: 14px;
+      width: 268px;
+      z-index: 1060;
+    }
+    .popup-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 16px;
+      align-items: start;
+      min-height: 290px;
+    }
+    .popup-left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ant-btn {
+      background: var(--ant-primary);
+      color: #ffffff;
+      border: 1px solid var(--ant-primary);
+      border-radius: 7px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .ant-btn:hover { opacity: 0.92; }
+    .ant-btn-ghost {
+      background: var(--ant-surface-2);
+      color: var(--ant-text);
+      border: 1px solid var(--ant-border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .ant-btn-ghost:hover { border-color: var(--ant-primary); color: var(--ant-primary); }
+    .ant-btn-theme.active {
+      background: #1e293b;
+      color: #fde047;
+      border-color: #475569;
+    }
+
+    .cluster-card {
+      background: var(--ant-surface-2);
+      border: 1px solid var(--ant-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cluster-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ant-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cluster-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ant-badge-bg);
+      color: var(--ant-badge-ink);
+    }
+    .cluster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .cluster-table th, .cluster-table td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--ant-border);
+    }
+    .cluster-table th { font-size: 11px; color: var(--ant-muted); font-weight: 600; }
+    .cluster-table tbody tr:last-child td { border-bottom: none; }
+    .cluster-table tbody tr.highlight { background: var(--ant-hover); }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 6px;
+    }
+
+    .ant-select-item, .ant-menu-item {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ant-select-item:hover, .ant-menu-item:hover { background: var(--ant-hover); color: var(--ant-primary); }
+    .ant-menu-divider { height: 1px; background: var(--ant-border); margin: 4px 0; }
+    .ant-menu-item.danger { color: #ef4444; }
+
+    .coord-box {
+      background: var(--ant-surface-2);
+      border: 1px solid var(--ant-border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ant-text);
+      line-height: 1.75;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .coord-title {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ant-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .probe-divider { height: 1px; background: var(--ant-border); margin: 10px 0; }
+    .theme-indicator {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+    }
+
+    .ant-modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .ant-modal-box {
+      background: var(--ant-surface);
+      color: var(--ant-text);
+      border: 1px solid var(--ant-border);
+      padding: 22px 24px;
+      border-radius: 12px;
+      width: 410px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+    .modal-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--ant-border);
+      border-radius: 7px;
+      background: var(--ant-surface-2);
+      color: var(--ant-text);
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-stage">
+    <div class="popup-left">
+      <div class="toolbar">
+        <button id="select-trigger" class="ant-btn">Select 区域: <span id="selected-val">全部城市</span> ▾</button>
+        <button id="popover-trigger" class="ant-btn-ghost">Popover 详情卡</button>
+        <button id="menu-trigger" class="ant-btn-ghost">Dropdown 菜单 ▾</button>
+        <button id="btn-open-modal" class="ant-btn-ghost">全屏 Modal</button>
+        <button id="btn-toggle-dark" class="ant-btn-ghost ant-btn-theme">🌙 开启暗色主题 (&lt;link&gt;)</button>
+      </div>
+
+      <div class="cluster-card">
+        <div class="cluster-head">
+          <span>集群部署节点（跟随 Select 下拉实时筛选 · 跟随 dark.css 整页换肤）</span>
+          <span id="cluster-count" class="cluster-tag">4 个集群</span>
+        </div>
+        <table class="cluster-table">
+          <thead>
+            <tr><th>集群名称</th><th>所在区域</th><th>实例数</th><th>状态</th></tr>
+          </thead>
+          <tbody id="cluster-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="coord-box">
+      <div class="coord-title">Portal 坐标对齐 &amp; &lt;link&gt; 样式探针</div>
+      <div id="coord-readout">
+        点击左侧任意弹层按钮，实时校验<br/>offsetParent 与像素级对齐误差。
+      </div>
+      <div class="probe-divider"></div>
+      <div class="theme-indicator">
+        <span>动态 &lt;link&gt; 暗色表：</span>
+        <b id="theme-probe-val">未加载 (亮色)</b>
+      </div>
+      <div class="theme-indicator">
+        <span>link.sheet.cssRules：</span>
+        <b id="rules-probe-val">0 条规则</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cssInJs = document.createElement('style');
+    cssInJs.textContent = '.ant-select-item-selected { font-weight: 700; background: var(--ant-hover); color: var(--ant-primary); }';
+    document.head.prepend(cssInJs);
+
+    const CLUSTERS = [
+      { name: 'prod-bj-gateway', city: '北京 · 总部', pods: '12 / 12', status: '健康' },
+      { name: 'prod-sh-billing', city: '上海 · 研发中心', pods: '8 / 8', status: '健康' },
+      { name: 'prod-hz-search', city: '杭州 · 西溪园区', pods: '16 / 16', status: '健康' },
+      { name: 'prod-sz-edge', city: '深圳 · 前海基地', pods: '6 / 6', status: '健康' },
+    ];
+    const CITIES = ['全部城市', '北京 · 总部', '上海 · 研发中心', '杭州 · 西溪园区', '深圳 · 前海基地'];
+
+    const dropdown = document.createElement('div');
+    dropdown.id = 'antd-dropdown';
+    dropdown.className = 'ant-select-dropdown';
+    dropdown.style.position = 'absolute';
+    dropdown.style.display = 'none';
+    dropdown.innerHTML = CITIES
+      .map((city, idx) => '<div class="ant-select-item' + (idx === 0 ? ' ant-select-item-selected' : '') + '" data-city="' + city + '"><span>' + city + '</span><span>' + (idx === 0 ? '✓' : '') + '</span></div>')
+      .join('');
+    document.body.appendChild(dropdown);
+
+    const popover = document.createElement('div');
+    popover.id = 'antd-popover';
+    popover.className = 'ant-popover-card';
+    popover.style.position = 'absolute';
+    popover.style.display = 'none';
+    popover.innerHTML =
+      '<div style="font-weight:700;font-size:13px;margin-bottom:4px">集群负责人 · AntD Popover</div>' +
+      '<div style="font-size:12px;color:var(--ant-muted);margin-bottom:10px;line-height:1.5">点击内部交互按钮保持展开；点击上方黄色宿主外部区域立即自动收起。</div>' +
+      '<div style="display:flex;gap:8px;align-items:center">' +
+      '<button id="pop-inner-btn" class="ant-btn" style="padding:5px 10px;font-size:12px">内部互动 +1 (<span id="pop-clicks">0</span>)</button>' +
+      '</div>';
+    document.body.appendChild(popover);
+
+    const menu = document.createElement('div');
+    menu.id = 'antd-menu';
+    menu.className = 'ant-dropdown-menu';
+    menu.style.position = 'absolute';
+    menu.style.display = 'none';
+    menu.innerHTML =
+      '<div class="ant-menu-item" data-act="触发全量健康检查"><span>⚡ 触发健康检查</span></div>' +
+      '<div class="ant-menu-item" data-act="导出节点拓扑 JSON"><span>⬇ 导出拓扑配置</span></div>' +
+      '<div class="ant-menu-divider"></div>' +
+      '<div class="ant-menu-item danger" data-act="重置筛选条件"><span>↺ 重置筛选条件</span></div>';
+    document.body.appendChild(menu);
+
+    const modal = document.createElement('div');
+    modal.id = 'antd-modal';
+    modal.className = 'ant-modal-mask';
+    modal.innerHTML =
+      '<div class="ant-modal-box">' +
+      '<h3 style="margin:0 0 6px;font-size:16px">全屏 position: fixed Modal</h3>' +
+      '<p style="margin:0 0 14px;font-size:12.5px;color:var(--ant-muted);line-height:1.6">DOM 位于 ShadowDOM 内部，已解除 Chrome 111+ view-transition-name 限制，遮罩完整覆盖整个浏览器视口并继承当前暗色主题。</p>' +
+      '<input id="modal-note" class="modal-input" placeholder="输入发布备注（支持直接聚焦输入）..." />' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px">' +
+      '<button id="btn-close-modal" class="ant-btn-ghost">取消</button>' +
+      '<button id="btn-confirm-modal" class="ant-btn">确认提交</button>' +
+      '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    const selectTrigger = document.getElementById('select-trigger');
+    const popoverTrigger = document.getElementById('popover-trigger');
+    const menuTrigger = document.getElementById('menu-trigger');
+    const darkBtn = document.getElementById('btn-toggle-dark');
+    const selectedEl = document.getElementById('selected-val');
+    const coordEl = document.getElementById('coord-readout');
+    const themeProbeEl = document.getElementById('theme-probe-val');
+    const rulesProbeEl = document.getElementById('rules-probe-val');
+    const clusterTbody = document.getElementById('cluster-tbody');
+    const clusterCount = document.getElementById('cluster-count');
+
+    let selectOpen = false;
+    let popoverOpen = false;
+    let menuOpen = false;
+    let popClicks = 0;
+    let darkActive = false;
+
+    function renderClusters(filterCity) {
+      const list = !filterCity || filterCity === '全部城市'
+        ? CLUSTERS
+        : CLUSTERS.filter((c) => c.city === filterCity);
+      clusterCount.textContent = list.length + ' 个集群';
+      clusterTbody.innerHTML = list.map((c) =>
+        '<tr class="' + (filterCity && filterCity !== '全部城市' ? 'highlight' : '') + '">' +
+        '<td><code>' + c.name + '</code></td>' +
+        '<td>' + c.city + '</td>' +
+        '<td>' + c.pods + '</td>' +
+        '<td><span class="status-dot"></span>' + c.status + '</td>' +
+        '</tr>'
+      ).join('');
+    }
+    renderClusters('全部城市');
+
+    function reportPopupState(lastAction) {
+      window.$provide.bus.$emit('demo:popup-update', {
+        selectOpen,
+        popoverOpen,
+        menuOpen,
+        selected: selectedEl.textContent,
+        darkActive,
+        lastAction,
+      });
+    }
+
+    function alignUnder(triggerEl, popupEl) {
+      const trigRect = triggerEl.getBoundingClientRect();
+      const op = popupEl.offsetParent;
+      const opRect = op ? op.getBoundingClientRect() : { left: 0, top: 0 };
+      popupEl.style.left = (trigRect.left - opRect.left) + 'px';
+      popupEl.style.top = (trigRect.bottom - opRect.top + 6) + 'px';
+      const popRect = popupEl.getBoundingClientRect();
+      const dx = Math.round(popRect.left - trigRect.left);
+      const dy = Math.round(popRect.top - (trigRect.bottom + 6));
+      coordEl.innerHTML =
+        'offsetParent: <b>' + (op ? op.tagName : 'null') + '</b> (' + Math.round(opRect.left) + ', ' + Math.round(opRect.top) + ')<br/>' +
+        'Trigger Left: <b>' + Math.round(trigRect.left) + 'px</b><br/>' +
+        'Popup Left: <b>' + Math.round(popRect.left) + 'px</b><br/>' +
+        '对齐误差: <b style="color:#10b981">Δx = ' + dx + 'px, Δy = ' + dy + 'px</b>';
+    }
+
+    function closeAllPopups() {
+      selectOpen = popoverOpen = menuOpen = false;
+      dropdown.style.display = 'none';
+      popover.style.display = 'none';
+      menu.style.display = 'none';
+    }
+
+    selectTrigger.addEventListener('click', () => {
+      const next = !selectOpen;
+      closeAllPopups();
+      if (next) {
+        selectOpen = true;
+        dropdown.style.display = 'block';
+        alignUnder(selectTrigger, dropdown);
+        reportPopupState('展开 Select 下拉');
+      } else {
+        reportPopupState('收起 Select');
+      }
+    });
+
+    popoverTrigger.addEventListener('click', () => {
+      const next = !popoverOpen;
+      closeAllPopups();
+      if (next) {
+        popoverOpen = true;
+        popover.style.display = 'block';
+        alignUnder(popoverTrigger, popover);
+        reportPopupState('展开 Popover 详情卡');
+      } else {
+        reportPopupState('收起 Popover');
+      }
+    });
+
+    menuTrigger.addEventListener('click', () => {
+      const next = !menuOpen;
+      closeAllPopups();
+      if (next) {
+        menuOpen = true;
+        menu.style.display = 'block';
+        alignUnder(menuTrigger, menu);
+        reportPopupState('展开 Dropdown 菜单');
+      } else {
+        reportPopupState('收起 Dropdown 菜单');
+      }
+    });
+
+    popover.querySelector('#pop-inner-btn').addEventListener('click', () => {
+      popClicks++;
+      popover.querySelector('#pop-clicks').textContent = String(popClicks);
+      reportPopupState('点击 Popover 内部按钮 (#' + popClicks + ')，弹层保持展开 ✓');
+    });
+
+    dropdown.addEventListener('click', (e) => {
+      const item = e.target.closest('.ant-select-item');
+      if (!item) return;
+      dropdown.querySelectorAll('.ant-select-item').forEach((el) => {
+        el.classList.remove('ant-select-item-selected');
+        el.lastElementChild.textContent = '';
+      });
+      item.classList.add('ant-select-item-selected');
+      item.lastElementChild.textContent = '✓';
+      const city = item.getAttribute('data-city');
+      selectedEl.textContent = city;
+      renderClusters(city);
+      closeAllPopups();
+      reportPopupState('选中并筛选: ' + city + ' ✓');
+    });
+
+    menu.addEventListener('click', (e) => {
+      const item = e.target.closest('.ant-menu-item');
+      if (!item) return;
+      const act = item.getAttribute('data-act');
+      if (act === '重置筛选条件') {
+        selectedEl.textContent = '全部城市';
+        renderClusters('全部城市');
+      }
+      closeAllPopups();
+      reportPopupState('执行菜单动作: ' + act + ' ✓');
+    });
+
+    window.addEventListener('mousedown', (e) => {
+      const isMouseEvent = e instanceof window.MouseEvent;
+      if (selectOpen && !dropdown.contains(e.target) && !selectTrigger.contains(e.target)) {
+        selectOpen = false;
+        dropdown.style.display = 'none';
+        reportPopupState('外部点击收起 Select ✓ (MouseEvent=' + isMouseEvent + ')');
+      }
+      if (popoverOpen && !popover.contains(e.target) && !popoverTrigger.contains(e.target)) {
+        popoverOpen = false;
+        popover.style.display = 'none';
+        reportPopupState('外部点击收起 Popover ✓');
+      }
+      if (menuOpen && !menu.contains(e.target) && !menuTrigger.contains(e.target)) {
+        menuOpen = false;
+        menu.style.display = 'none';
+        reportPopupState('外部点击收起 Dropdown ✓');
+      }
+    }, true);
+
+    document.getElementById('btn-open-modal').addEventListener('click', () => {
+      closeAllPopups();
+      modal.style.display = 'flex';
+      reportPopupState('已打开全屏 Modal');
+    });
+    modal.querySelector('#btn-close-modal').addEventListener('click', () => {
+      modal.style.display = 'none';
+      reportPopupState('已关闭全屏 Modal');
+    });
+    modal.querySelector('#btn-confirm-modal').addEventListener('click', () => {
+      const note = (modal.querySelector('#modal-note').value || '').trim();
+      modal.style.display = 'none';
+      reportPopupState('Modal 提交完成' + (note ? ': ' + note : '') + ' ✓');
+    });
+
+    let darkLink = null;
+    function syncDarkButtonUi() {
+      darkBtn.classList.toggle('active', darkActive);
+      darkBtn.textContent = darkActive ? '☀️ 切回亮色 (disabled=true)' : '🌙 开启暗色主题 (<link>)';
+      themeProbeEl.textContent = darkActive ? 'ON (disabled = false)' : 'OFF (disabled = true)';
+      themeProbeEl.style.color = darkActive ? '#38bdf8' : '#047857';
+      const ruleCount = darkLink?.sheet?.cssRules?.length ?? 0;
+      rulesProbeEl.textContent = ruleCount + ' 条规则';
+    }
+
+    darkBtn.addEventListener('click', () => {
+      if (!darkLink) {
+        darkLink = document.createElement('link');
+        darkLink.rel = 'stylesheet';
+        darkLink.href = '/apps/popup/dark.css';
+        darkLink.onload = () => {
+          darkActive = true;
+          syncDarkButtonUi();
+          reportPopupState('已加载 dark.css，整页切换暗色主题 ✓');
+        };
+        document.head.appendChild(darkLink);
+      } else {
+        darkLink.disabled = !darkLink.disabled;
+        darkActive = !darkLink.disabled;
+        syncDarkButtonUi();
+        reportPopupState(darkActive ? '开启暗色主题 (link.disabled=false) ✓' : '恢复亮色主题 (link.disabled=true) ✓');
+      }
+    });
+
+    reportPopupState('弹层与动态主题就绪');
+  </script>
+</body>
+</html>

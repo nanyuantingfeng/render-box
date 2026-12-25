@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><style>:root { --stress: #059669; } body { margin:0; padding:12px; font-family: sans-serif; }</style></head>
+<body>
+  <div id="stress-node" style="color:var(--stress);font-weight:700">压力测试子应用（已挂载 rAF + ResizeObserver + MutationObserver + window.onresize + keydown）</div>
+  <script>
+    document.contains(document.getElementById('stress-node'));
+    window.onresize = function () { return window.innerWidth; };
+    document.onvisibilitychange = function () { return document.hidden; };
+    document.addEventListener('keydown', () => {});
+    const ro = new ResizeObserver(() => {});
+    ro.observe(document.getElementById('stress-node'));
+    const mo = new MutationObserver(() => {});
+    mo.observe(document.body, { childList: true });
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    mql.addEventListener('change', () => {});
+    if (mql.addListener) mql.addListener(() => {});
+    mql.onchange = () => {};
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {});
+      window.visualViewport.onresize = () => {};
+    }
+    function loop() { requestAnimationFrame(loop); }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

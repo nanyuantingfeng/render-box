@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f8fafc; color: #0f172a; }
+.widget-shell {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.widget-title { font-weight: 700; color: #0f766e; font-size: 14px; }
+.widget-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+.widget-badge {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+}
+.widget-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 14px;
+}
+.widget-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; }
+.widget-btn {
+  background: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.widget-btn:hover { background: #0f766e; }
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 54px;
+  padding-top: 6px;
+}
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg, #14b8a6, #0d9488);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s ease;
+}
+.field-row { display: flex; flex-direction: column; gap: 6px; }
+.widget-input, .widget-textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+}
+.widget-textarea { resize: vertical; min-height: 56px; }
+.check-row { display: flex; gap: 14px; font-size: 12px; color: #334155; }
+.check-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }

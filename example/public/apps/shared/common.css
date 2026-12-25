@@ -1,0 +1,38 @@
+:root {
+  --shared-accent: #6d28d9;
+  --shared-soft: #f5f3ff;
+  --shared-border: #ddd6fe;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #faf8ff; color: #1e1b4b; }
+.shared-card {
+  border: 1px solid var(--shared-border);
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shared-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.shared-title { color: var(--shared-accent); font-weight: 700; font-size: 14px; }
+.shared-pill {
+  background: var(--shared-soft);
+  color: var(--shared-accent);
+  border: 1px solid var(--shared-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.metric-box {
+  background: var(--shared-soft);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.metric-label { font-size: 11px; color: #5b21b6; }
+.metric-num { font-size: 17px; font-weight: 700; color: #1e1b4b; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.progress-track { height: 7px; border-radius: 999px; background: #ede9fe; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #a855f7); }
+.shared-foot { font-size: 11.5px; color: #6d28d9; display: flex; justify-content: space-between; align-items: center; }
